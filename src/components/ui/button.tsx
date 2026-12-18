@@ -54,4 +54,6 @@ function Button({
   )
 }
 
+// This utility is intentionally exported alongside the component.
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants }

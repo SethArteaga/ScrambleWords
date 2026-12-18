@@ -3,7 +3,7 @@ import usePokemon from "../hooks/usePokemon";
 
 export const PokemonPage = () => {
   const { counter, increment, decrement } = useCounter();
-  const { pokemon, isLoading, formatedId} = usePokemon({ id: counter });
+  const { pokemon, isLoading, formatedId, error } = usePokemon({ id: counter });
 
   if (isLoading) {
     return (
@@ -14,11 +14,13 @@ export const PokemonPage = () => {
     );
   }
 
-    if (!pokemon) {
+    if (error || !pokemon) {
     return (
       <div className="bg-gradient flex flex-col items-center">
         <h1 className="text-2xl font-thin text-white">Pokémon</h1>
-        <h3 className="text-xl font-bold text-white">No encontrado...</h3>
+      <h3 className="text-xl font-bold text-white">
+        {error ?? "No encontrado..."}
+      </h3>
       </div>
     );
   }

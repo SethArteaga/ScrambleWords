@@ -1,4 +1,4 @@
-import { UserContext } from "@/09-useContext/context/UserContext"
+import { UserContext } from "@/09-useContext/context/user-context"
 import { Button } from "@/components/ui/button"
 import { use } from "react"
 import { Link } from "react-router"

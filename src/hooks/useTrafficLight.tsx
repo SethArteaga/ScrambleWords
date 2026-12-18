@@ -1,4 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer } from "react";
+
+type TrafficLightColor = "red" | "yellow" | "green";
+
+interface TrafficLightState {
+  light: TrafficLightColor;
+  countdown: number;
+}
+
+const trafficLightReducer = (state: TrafficLightState): TrafficLightState => {
+  if (state.countdown > 1) {
+    return { ...state, countdown: state.countdown - 1 };
+  }
+
+  const nextLight: Record<TrafficLightColor, TrafficLightColor> = {
+    red: "green",
+    green: "yellow",
+    yellow: "red",
+  };
+
+  return { light: nextLight[state.light], countdown: 5 };
+};
 
 const useTrafficLight = () => {
   const colors = {
@@ -7,41 +28,15 @@ const useTrafficLight = () => {
     green: "bg-green-500 animate-pulse",
   };
 
-  // type TrafficLightColors = 'red' | 'yellow' | 'green';
-  type TrafficLightColors = keyof typeof colors;
+  const [{ light, countdown }, dispatch] = useReducer(trafficLightReducer, {
+    light: "red",
+    countdown: 5,
+  });
 
-  const [light, setLight] = useState<TrafficLightColors>("red");
-  const [countdown, setCountdown] = useState(5);
-
-  // countdown effect
   useEffect(() => {
-    if (countdown === 0) return;
-    const intervalId = setInterval(() => {
-      setCountdown((prev) => prev - 1);
-    }, 1000);
-
-    return () => {
-      clearInterval(intervalId);
-    };
-  }, [countdown]);
-
-  //Change light color effect
-  useEffect(() => {
-    if (countdown > 0) return;
-    setCountdown(5);
-    if (light === "red") {
-      setLight("green");
-      return;
-    }
-    if (light === "yellow") {
-      setLight("red");
-      return;
-    }
-    if (light === "green") {
-      setLight("yellow");
-      return;
-    }
-  }, [countdown, light]);
+    const intervalId = setInterval(dispatch, 1000);
+    return () => clearInterval(intervalId);
+  }, []);
 
   return {
     //Props

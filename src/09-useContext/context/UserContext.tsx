@@ -1,37 +1,34 @@
-import { createContext, useEffect, useState, type PropsWithChildren } from "react"
-import  { users,  type User } from "../data/user-mock.data";
+import { useState, type PropsWithChildren } from "react"
+import { users, type User } from "../data/user-mock.data";
+import { UserContext } from "./user-context";
 
-type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
+type AuthStatus = "authenticated" | "not-authenticated";
 
-interface UserContextProps {
-  //state
+interface AuthState {
   authStatus: AuthStatus;
   user: User | null;
-  isAuthenticated: boolean;
-
-  //Methods
-  login:(userId: number) => boolean;
-  logout: () => void;
 }
 
-export const UserContext = createContext({} as UserContextProps);
-
  const UserContextProvider = ({children}: PropsWithChildren) => {
-  
-  const [authStatus, setAuthStatus] = useState<AuthStatus>('checking');
-  const [user, setUser] = useState<User | null>(null);
+  const [auth, setAuth] = useState<AuthState>(() => {
+    const userId = localStorage.getItem("userId");
+    const user = userId ? users.find((candidate) => candidate.id === +userId) ?? null : null;
+
+    return {
+      authStatus: user ? "authenticated" : "not-authenticated",
+      user,
+    };
+  });
 
   const handleLogin = (userId: number) => {
     const user = users.find(user => user.id === userId)
     if(!user ){
       console.log(`User not found ${userId}`);
-      setUser(null);
-      setAuthStatus('not-authenticated');
+      setAuth({ user: null, authStatus: "not-authenticated" });
       return false;
     }
 
-    setUser(user);
-    setAuthStatus('authenticated');
+    setAuth({ user, authStatus: "authenticated" });
     localStorage.setItem('userId', userId.toString())
 
     return true;
@@ -39,25 +36,14 @@ export const UserContext = createContext({} as UserContextProps);
 
   const handleLogout = () => {
     console.log('logout');
-    setAuthStatus('not-authenticated');
-    setUser(null);
+    setAuth({ user: null, authStatus: "not-authenticated" });
     localStorage.removeItem('userId');
   }
 
-    useEffect(() => {
-      const userId = localStorage.getItem('userId');
-      if(userId){
-        handleLogin(+userId);
-        return;
-      }
-      handleLogout();
-    },[])
-
-  
   return <UserContext value={{
-    authStatus: authStatus,
-    isAuthenticated: authStatus === 'authenticated',
-    user:user,
+    authStatus: auth.authStatus,
+    isAuthenticated: auth.authStatus === 'authenticated',
+    user: auth.user,
     login: handleLogin,
     logout: handleLogout
     

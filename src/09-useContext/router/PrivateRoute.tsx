@@ -1,6 +1,6 @@
 import { use } from "react";
 import type { JSX } from "react/jsx-runtime";
-import { UserContext } from "../context/UserContext";
+import { UserContext } from "../context/user-context";
 import { Navigate } from "react-router";
 
 interface Props {
@@ -8,10 +8,6 @@ interface Props {
 }
 export const PrivateRoute = ({element}: Props) => {
     const { authStatus } = use(UserContext);
-
-    if(authStatus === 'checking'){
-      return <div>Loading...</div>
-    }
 
     if(authStatus === 'authenticated'){
       return element;
