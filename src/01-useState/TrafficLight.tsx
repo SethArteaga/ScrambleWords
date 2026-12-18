@@ -16,9 +16,7 @@ export const TrafficLight = () => {
 
     const handleColorChange = (color: TrafficLightColors) => {
 
-        setLight(prev => {
-            return color
-        });
+        setLight(color);
     }
 
   return (

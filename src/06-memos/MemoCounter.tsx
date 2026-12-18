@@ -32,6 +32,7 @@ const MemoCounter = () => {
           <h4>
             Counter2: {counter2}
         </h4>
+          <p>{myHeavyValue}</p>
 
         <button 
         className="bg-blue-500 text-white px-4 rounded-md py-2 cursor-pointer"
