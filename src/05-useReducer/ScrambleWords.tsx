@@ -68,7 +68,9 @@ export const ScrambleWords = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
             Palabras desordenadas
           </h1>
-          <p className="text-gray-600 border-2 border-dashed rounded text-center text-2xl">No hay palabras para jugar</p>
+          <div className=' mt-5 mb-5 justify-center'>
+          <p className="h-12 text-gray-600 border-2 p-2 border-dashed rounded text-center text-xl">No hay palabras para jugar</p>
+          </div>
           <br />
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             <div className='h-12 flex items-center justify-center bg-indigo-500 text-center text-white text-xl rounded-md'>Puntaje: {points}</div>
