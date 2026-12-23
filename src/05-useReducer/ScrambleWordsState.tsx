@@ -128,7 +128,7 @@ export const ScrambleWords = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
             Palabras desordenadas
           </h1>
-          <p className="text-gray-600">No hay palabras para jugar</p>
+          <p className="text-gray-600 border-2 border-dashed">No hay palabras para jugar</p>
           <br />
           <div>Puntaje: {points}</div>
           <br />
@@ -150,9 +150,7 @@ export const ScrambleWords = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
             Palabras desordenadas
           </h1>
-          <p className="text-gray-600">
-            Desordena las letras para encontrar la palabra!
-          </p>
+          
         </div>
 
         {/* Main Game Card */}
@@ -187,12 +185,7 @@ export const ScrambleWords = () => {
             <form onSubmit={handleGuessSubmit} className="mb-6">
               <div className="space-y-4">
                 <div>
-                  <label
-                    htmlFor="guess"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Adivina la palabra
-                  </label>
+                
                   <Input
                     id="guess"
                     type="text"
@@ -200,7 +193,7 @@ export const ScrambleWords = () => {
                     onChange={(e) =>
                       setGuess(e.target.value.toUpperCase().trim())
                     }
-                    placeholder="Ingresa tu palabra..."
+                    placeholder="Adivina la palabra"
                     className="text-center text-lg font-semibold h-12 border-2 border-indigo-200 focus:border-indigo-500 transition-colors"
                     maxLength={scrambledWord.length}
                     disabled={isGameOver}
@@ -255,15 +248,6 @@ export const ScrambleWords = () => {
           </CardContent>
         </Card>
 
-        {/* Footer */}
-        <div className="text-center mt-6">
-          <p className="text-sm text-gray-500">
-            Desafíate con palabras desordenadas!
-            <br />
-            <br />
-            {words.join(', ')}
-          </p>
-        </div>
       </div>
     </div>
   );

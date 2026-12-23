@@ -58,7 +58,7 @@ export const getInitialState = (): ScrambleWordState => {
         errorCounter: 0 ,
         maxAllowErrors: 3 ,
         skipCounter: 0 ,
-        maxSkips: 0,
+        maxSkips: 3,
         isGameOver: false ,
         totalWords: shuffledWords.length,
     }
@@ -108,7 +108,7 @@ export const scrambleWordsReducer = (state: ScrambleWordState, action: ScrambleW
                 skipCounter: state.skipCounter + 1,
                 words: updateWords,
                 currentWord: updateWords[0],
-                scrambleWord: scrambleWord(updateWords[0]),
+                scrambledWord: scrambleWord(updateWords[0]),
                 guess: '',
 
             };

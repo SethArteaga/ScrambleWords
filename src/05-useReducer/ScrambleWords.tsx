@@ -68,15 +68,17 @@ export const ScrambleWords = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
             Palabras desordenadas
           </h1>
-          <p className="text-gray-600">No hay palabras para jugar</p>
+          <p className="text-gray-600 border-2 border-dashed rounded text-center text-2xl">No hay palabras para jugar</p>
           <br />
-          <div>Puntaje: {points}</div>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+            <div className='h-12 flex items-center justify-center bg-indigo-500 text-center text-white text-xl rounded-md'>Puntaje: {points}</div>
+            <div className='h-12 flex items-center justify-center bg-red-500 text-center text-white text-xl rounded-md'>Errores: {errorCounter}</div>
+            <div className='h-12 w-full flex items-center justify-center bg-green-500 text-center text-white text-xl rounded-md'>Saltos: {skipCounter}</div>
+          </div>
           <br />
-          <div>Errores: {errorCounter}</div>
-          <br />
-          <div>Saltos: {skipCounter}</div>
-          <br />
-          <Button onClick={handlePlayAgain}>Jugar de nuevo</Button>
+          <div>
+          <Button className='h-12 w-full rounded-md text-white text-xl' onClick={handlePlayAgain}>Jugar de nuevo</Button>
+        </div>
         </div>
       </div>
     );
@@ -90,9 +92,7 @@ export const ScrambleWords = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
             Palabras desordenadas
           </h1>
-          <p className="text-gray-600">
-            Desordena las letras para encontrar la palabra!
-          </p>
+         
         </div>
 
         {/* Main Game Card */}
@@ -127,12 +127,7 @@ export const ScrambleWords = () => {
             <form onSubmit={handleGuessSubmit} className="mb-6">
               <div className="space-y-4">
                 <div>
-                  <label
-                    htmlFor="guess"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Adivina la palabra
-                  </label>
+                 
                   <Input
                     id="guess"
                     type="text"
@@ -140,7 +135,7 @@ export const ScrambleWords = () => {
                     onChange={(e) =>{
                       dispatch({ type: 'SET_GUESS', payload: e.target.value })
                     }}
-                    placeholder="Ingresa tu palabra..."
+                    placeholder="Adivina la palabra"
                     className="text-center text-lg font-semibold h-12 border-2 border-indigo-200 focus:border-indigo-500 transition-colors"
                     maxLength={scrambledWord.length}
                     disabled={isGameOver}
@@ -195,15 +190,6 @@ export const ScrambleWords = () => {
           </CardContent>
         </Card>
 
-        {/* Footer */}
-        <div className="text-center mt-6">
-          <p className="text-sm text-gray-500">
-            Desafíate con palabras desordenadas!
-            <br />
-            <br />
-            {words.join(', ')}
-          </p>
-        </div>
       </div>
     </div>
   );
